@@ -1,89 +1,132 @@
+/* ===== ABOUT SECTION ===== */
 .section {
-    padding: 100px 0;
-    background-color: var(--bg-secondary);
+  padding: 70px 0 90px;
+  background: var(--bg-secondary);
+  position: relative;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: start;
 }
 
-.heading {
-    font-size: 3rem;
-    margin-bottom: 2rem;
-    color: var(--text-primary);
-    font-weight: 700;
+/* ===== Bio Card ===== */
+.bioCard {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 2.5rem;
+  transition: border-color 0.3s ease;
 }
 
-.text {
-    color: var(--text-secondary);
-    line-height: 1.8;
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
+.bioCard:hover {
+  border-color: var(--border-hover);
 }
 
-.statGrid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+.bioText {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+}
+
+.bioText:last-child {
+  margin-bottom: 0;
+}
+
+.bioText strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ===== Stats Grid ===== */
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
 
 .statCard {
-    background: var(--bg-tertiary);
-    padding: 2rem;
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    text-align: center;
-    transition: all 0.3s ease;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: default;
 }
 
 .statCard:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent-primary);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transform: translateY(-6px);
+  border-color: var(--accent-1);
+  box-shadow: 0 15px 40px -10px var(--accent-glow-1);
 }
 
-.statNumber {
-    display: block;
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--accent-primary);
-    margin-bottom: 0.5rem;
+.statValue {
+  display: block;
+  font-size: 2.75rem;
+  font-weight: 800;
+  font-family: var(--font-heading), 'Space Grotesk', sans-serif;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  line-height: 1;
 }
 
 .statLabel {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
 }
 
-/* Mobile */
+/* ===== Responsive ===== */
 @media (max-width: 900px) {
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
+  .section {
+    padding: 80px 0;
+  }
 
-    .heading {
-        font-size: 2.5rem;
-        text-align: center;
-    }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
 
-    .section {
-        padding: 60px 0;
-    }
+  .bioCard {
+    padding: 2rem;
+  }
 
-    .statGrid {
-        gap: 1rem;
-    }
+  .statCard {
+    padding: 1.5rem 1rem;
+  }
 
-    .statCard {
-        padding: 1.5rem;
-    }
+  .statValue {
+    font-size: 2.25rem;
+  }
+}
 
-    .statNumber {
-        font-size: 2rem;
-    }
+@media (max-width: 480px) {
+  .statsGrid {
+    gap: 1rem;
+  }
+
+  .statCard {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .statValue {
+    font-size: 1.85rem;
+  }
+
+  .statLabel {
+    font-size: 0.75rem;
+  }
 }
